@@ -11,14 +11,6 @@ export default function OrderSection({ onCartCountChange }: { onCartCountChange?
   const [quantities, setQuantities] = useState<Record<string, number>>({})
   const [address, setAddress] = useState('')
 
-  const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' ? window.innerWidth < 640 : false)
-
-useEffect(() => {
-  const check = () => setIsMobile(window.innerWidth < 640)
-  check()
-  window.addEventListener('resize', check)
-  return () => window.removeEventListener('resize', check)
-}, [])
 
   const products = tab === 'cut' ? CUT_FLOWERS : POOJA_FLOWERS
 
@@ -144,13 +136,11 @@ useEffect(() => {
     : '🪷 Pooja flowers sold in 100g portions · Lotus priced per stem'}
 </p>
 
+
 {/* ── 4-col card grid with proper gaps ── */}
 <div
-  style={{
-    display: 'grid',
-    gridTemplateColumns: isMobile ? 'repeat(1, 1fr)' : 'repeat(4, 1fr)',
-    gap: 'clamp(12px, 1.5vw, 20px)',
-  }}
+  className="grid grid-cols-1 desktop-4-grid"
+  style={{ gap: 'clamp(12px, 1.5vw, 20px)' }}
 >
   {products.map((p) => (
     <ProductCard
