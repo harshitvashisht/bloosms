@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans } from 'next/font/google'
 import "./globals.css";
 
+
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
   weight: ['500', '600'],
@@ -16,7 +17,7 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   title: "FreshPhool",
-  description: "Fresh flowers delivered to your doorstep in Bengaluru",
+  description: "Fresh flowers delivered to your doorstep in Bengaluru", 
 };
 
 export default function RootLayout({
