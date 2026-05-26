@@ -22,7 +22,7 @@ const slides = [
   },
   {
     bg: '#dfeaf8',
-    textColor: 'rgb(223, 24, 24)',
+    textColor: 'rgb(15, 85, 78)',
     titleTop: 'Memories We Made',
     titleMain: 'Flowers',
     titleBottom: 'Stayed !',
