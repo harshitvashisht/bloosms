@@ -12,8 +12,8 @@ const slides = [
     imagePosition: 'center 40%',
   },
     {
-    bg: '#e0e0e0',
-    textColor: 'hsla(53, 17%, 79%, 0.45)',
+    bg: '#eadcf7',
+    textColor: '#ffffff',
     titleTop: 'Home Filled with',
     titleMain: 'Flowers',
     titleBottom: 'Radiates Energy !',
