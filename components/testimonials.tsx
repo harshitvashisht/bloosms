@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 
 const TESTIMONIALS = [
   {
@@ -63,9 +63,26 @@ function StarRating({ rating }: { rating: number }) {
 
 export default function Testimonials() {
   const [active, setActive] = useState(0)
+  const scrollRef = useRef<HTMLDivElement>(null)
+
+  const scrollToIndex = (index: number) => {
+    if (!scrollRef.current) return
+    const card = scrollRef.current.children[index] as HTMLElement
+    card.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' })
+    setActive(index)
+  }
+
+  const handleScroll = () => {
+    if (!scrollRef.current) return
+    const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current
+    const cardWidth = scrollWidth / TESTIMONIALS.length
+    const index = Math.round(scrollLeft / cardWidth)
+    setActive(Math.min(index, 2))
+  }
 
   return (
-    <section className="w-full bg-[#fafafa] py-14">
+    <section className="w-full bg-[#fafafa] py-14 mt-8">
+      br
       <div className="mx-auto max-w-[1284px] px-6">
 
         {/* Heading */}
@@ -78,22 +95,37 @@ export default function Testimonials() {
           </h2>
         </div>
 
-        {/* Cards grid */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
-          gap: 'clamp(12px, 2vw, 20px)',
-        }}>
+        {/* Scrollable cards */}
+        <div
+          ref={scrollRef}
+          onScroll={handleScroll}
+          style={{
+            display: 'flex',
+            gap: 'clamp(12px, 2vw, 20px)',
+            overflowX: 'auto',
+            scrollSnapType: 'x mandatory',
+            WebkitOverflowScrolling: 'touch',
+            scrollbarWidth: 'none',
+            paddingBottom: '8px',
+          }}
+        >
           {TESTIMONIALS.map((t, i) => (
             <div
               key={i}
-              className="flex flex-col gap-5 border border-[#e8e8e8] transition-shadow hover:shadow-md"
               style={{
+                flex: '0 0 clamp(280px, 80vw, 340px)',
+                scrollSnapAlign: 'start',
                 borderRadius: '20px',
                 background: '#ffffff',
+                border: '1px solid #e8e8e8',
                 boxShadow: '0 2px 12px rgba(0,0,0,0.06)',
                 padding: 'clamp(16px, 2.5vw, 28px)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '20px',
+                transition: 'box-shadow 0.2s',
               }}
+              className="hover:shadow-md"
             >
               {/* Stars */}
               <StarRating rating={t.rating} />
@@ -123,6 +155,7 @@ export default function Testimonials() {
             </div>
           ))}
         </div>
+
         <br />
 
         {/* Dots */}
@@ -130,7 +163,7 @@ export default function Testimonials() {
           {[0, 1, 2].map((d) => (
             <button
               key={d}
-              onClick={() => setActive(d)}
+              onClick={() => scrollToIndex(d * 2)}
               style={{
                 width: active === d ? '20px' : '8px',
                 height: '8px',
@@ -146,6 +179,11 @@ export default function Testimonials() {
         </div>
 
       </div>
+
+      {/* Hide scrollbar for webkit */}
+      <style>{`
+        div::-webkit-scrollbar { display: none; }
+      `}</style>
     </section>
   )
 }

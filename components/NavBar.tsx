@@ -7,15 +7,13 @@ export default function NavBar({ cartCount = 0 }: { cartCount?: number }) {
   return (
     <header className="w-full border-b border-[#ececec] bg-white">
       <div
-        className="mx-auto grid max-w-[1284px] items-center"
-        style={{
-          gridTemplateColumns: 'auto 1fr auto',
-          height: 'clamp(56px, 6vw, 72px)',
-          paddingLeft: 'clamp(12px, 4vw, 32px)',
-          paddingRight: 'clamp(12px, 4vw, 32px)',
-          gap: 'clamp(8px, 2vw, 24px)',
-        }}
-      >
+  className="mx-auto flex max-w-[1284px] items-center justify-between"
+  style={{
+    height: 'clamp(56px, 6vw, 72px)',
+    paddingLeft: 'clamp(12px, 4vw, 32px)',
+    paddingRight: 'clamp(12px, 4vw, 32px)',
+  }}
+>
 
         {/* ── LOGO ── */}
         <Link href="/" className="flex flex-shrink-0 items-center no-underline" style={{ gap: 'clamp(6px, 1vw, 12px)' }}>
@@ -47,41 +45,8 @@ export default function NavBar({ cartCount = 0 }: { cartCount?: number }) {
           </span>
         </Link>
 
-        {/* ── TAGLINE — center column ── */}
-        <p
-          className="inline-flex items-center justify-center font-bold uppercase color-pulse"
-          style={{
-            fontFamily: 'Georgia, serif',
-            letterSpacing: '0.08em',
-            margin: 0,
-            fontSize: 'clamp(8px, 1.2vw, 18px)',
-            gap: 'clamp(4px, 0.5vw, 10px)',
-          }}
-        >
-          <svg
-            viewBox="0 0 100 120"
-            fill="none"
-            style={{
-              flexShrink: 0,
-              width: 'clamp(10px, 1.2vw, 22px)',
-              height: 'clamp(12px, 1.4vw, 26px)',
-            }}
-          >
-            <defs>
-              <radialGradient id="pinPink" cx="40%" cy="35%" r="60%">
-                <stop offset="0%" stopColor="#f9a8d4" />
-                <stop offset="100%" stopColor="#db2777" />
-              </radialGradient>
-            </defs>
-            <path d="M50 0 C28 0 10 18 10 40 C10 70 50 115 50 115 C50 115 90 70 90 40 C90 18 72 0 50 0 Z" fill="url(#pinPink)" />
-            <circle cx="50" cy="40" r="18" fill="white" opacity="0.95" />
-            <circle cx="50" cy="40" r="9" fill="#db2777" opacity="0.85" />
-          </svg>
-          At Your Doorstep , in Bengaluru
-        </p>
-
         {/* ── RIGHT ICONS ── */}
-        <div className="flex items-center flex-shrink-0" style={{ gap: 'clamp(0px, 1vw, 16px)' }}>
+        <div className="flex items-center flex-shrink-0" style={{ gap: 'clamp(0px, 1vw, 16px)' } }>
 
           {/* CALL */}
           
@@ -123,7 +88,6 @@ export default function NavBar({ cartCount = 0 }: { cartCount?: number }) {
             <span style={{ fontSize: 'clamp(8px, 0.8vw, 11px)' }} className="font-medium leading-none tracking-[0.01em]">Cart</span>
           </button>
 
-          {/* SIGN IN */}
   <a  href="https://wa.me/c/918147613636"
   target="_blank"
   rel="noopener noreferrer"

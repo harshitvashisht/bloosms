@@ -57,44 +57,9 @@ export default function OrderSection({ onCartCountChange }: { onCartCountChange?
     overflow: 'hidden',
     marginTop: 'clamp(8px, 1vw, 16px)',
   }}>
-    {/* Truck badge */}
-    <div style={{
-      background: '#f0f0f0',
-      padding: 'clamp(6px, 0.8vw, 10px) clamp(8px, 1vw, 14px)',
-      display: 'flex',
-      alignItems: 'center',
-      borderRadius: '9999px 0 0 9999px',
-      borderRight: '1px solid #e0e0e0',
-    }}>
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="#555"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        style={{ width: 'clamp(14px, 1.5vw, 20px)', height: 'clamp(14px, 1.5vw, 20px)' }}
-      >
-        <path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3"/>
-        <rect x="9" y="11" width="14" height="10" rx="2"/>
-        <circle cx="12" cy="21" r="1"/>
-        <circle cx="20" cy="21" r="1"/>
-      </svg>
-    </div>
-    {/* Tagline */}
-    <span style={{
-      padding: 'clamp(6px, 0.8vw, 10px) clamp(12px, 1.5vw, 20px) clamp(6px, 0.8vw, 10px) clamp(8px, 1vw, 14px)',
-      fontSize: 'clamp(11px, 1.1vw, 14px)',
-      fontWeight: 500,
-      color: '#1a1a1a',
-      whiteSpace: 'nowrap',
-    }}>
-      Because every morning deserves something beautiful.
-    </span>
   </div>
 </div>
-<br />
-<br />
+
 
 {/* Tabs */}
 <div className="mb-8 flex justify-center">
@@ -122,7 +87,7 @@ export default function OrderSection({ onCartCountChange }: { onCartCountChange?
           boxShadow: tab === t ? '0 2px 8px rgba(194,24,91,0.25)' : 'none',
         }}
       >
-        {t === 'cut' ? '✂️ Cut Flowers' : '🪔 Pooja Flowers'}
+        {t === 'cut' ? '💐 Flowers by the Stem' : '🪔 Pooja Flowers'}
       </button>
     ))}
   </div>
@@ -131,28 +96,64 @@ export default function OrderSection({ onCartCountChange }: { onCartCountChange?
 
 {/* Note */}
 <p style={{ fontSize: 'clamp(11px, 1vw, 13px)' }} className="mt-5 italic text-[red]">
-  {tab === 'cut'
-    ? '🌿 Baby breath is complimentary with all orders · Orchid: minimum 5 stems per order'
-    : '🪷 Pooja flowers sold in 100g portions · Lotus priced per stem'}
+  {
+'🪷 Pooja flowers sold in 100g portions · Lotus priced per stem'}
 </p>
 
 
 {/* ── 4-col card grid with proper gaps ── */}
-<div
-  className="grid grid-cols-1 desktop-4-grid"
-  style={{ gap: 'clamp(12px, 1.5vw, 20px)' }}
->
-  {products.map((p) => (
-    <ProductCard
-      key={p.id}
-      product={p}
-      qty={quantities[p.id] ?? 0}
-      onAdd={() => setQty(p.id, 1)}
-      onInc={() => setQty(p.id, 1)}
-      onDec={() => setQty(p.id, -1)}
-    />
-  ))}
-</div>
+<>
+  {/* Mobile: horizontal scroll */}
+  <div
+    className="flex md:hidden"
+    style={{
+      overflowX: 'auto',
+      scrollSnapType: 'x mandatory',
+      WebkitOverflowScrolling: 'touch',
+      scrollbarWidth: 'none',
+      paddingLeft: '16px',
+      paddingRight: '16px',
+      scrollPaddingLeft: '16px',
+      gap: '12px',
+    }}
+  >
+    {products.map((p) => (
+      <div
+        key={p.id}
+        style={{
+          flex: '0 0 calc(100% - 32px)',
+          maxWidth: '300px',
+          scrollSnapAlign: 'start',
+        }}
+      >
+        <ProductCard
+          product={p}
+          qty={quantities[p.id] ?? 0}
+          onAdd={() => setQty(p.id, 1)}
+          onInc={() => setQty(p.id, 1)}
+          onDec={() => setQty(p.id, -1)}
+        />
+      </div>
+    ))}
+  </div>
+
+  {/* Desktop: grid */}
+  <div
+    className="hidden md:grid desktop-4-grid"
+    style={{ gap: 'clamp(12px, 1.5vw, 20px)' }}
+  >
+    {products.map((p) => (
+      <ProductCard
+        key={p.id}
+        product={p}
+        qty={quantities[p.id] ?? 0}
+        onAdd={() => setQty(p.id, 1)}
+        onInc={() => setQty(p.id, 1)}
+        onDec={() => setQty(p.id, -1)}
+      />
+    ))}
+  </div>
+</>
 
         {/* ── Delivery address + Order summary + WhatsApp ── */}
         <OrderFooter

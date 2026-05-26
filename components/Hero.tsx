@@ -1,47 +1,38 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-
 const slides = [
   {
     bg: '#eadcf7',
-    textColor: '#b90b34',
+    textColor: '#ffffff',
     titleTop: 'Divinity Came With:',
     titleMain: 'Lotus',
     titleBottom: 'And Stayed Eternal !',
     image: 'https://images.unsplash.com/photo-1594882471743-2758d2ce5f00?q=200&w=1284&h=344.4&fit=crop&crop=center',
     imagePosition: 'center 40%',
   },
+    {
+    bg: '#e0e0e0',
+    textColor: 'hsla(53, 17%, 79%, 0.45)',
+    titleTop: 'Home Filled with',
+    titleMain: 'Flowers',
+    titleBottom: 'Radiates Energy !',
+    image: 'https://images.unsplash.com/photo-1721786838536-8e336f77bdd9?q=200&w=1284&h=344&fit=crop&crop=center&auto=format',
+    imagePosition: 'center center',
+  },
   {
     bg: '#dfeaf8',
-    textColor: '#9c4a24',
+    textColor: 'rgb(223, 24, 24)',
     titleTop: 'Memories We Made',
     titleMain: 'Flowers',
     titleBottom: 'Stayed !',
     image: 'https://images.unsplash.com/photo-1778919392147-f1a95eec3fa6?q=200&w=1284&h=344.4&fit=crop&crop=center',
     imagePosition: 'center 20%',
   },
-  {
-    bg: '#fff1f4',
-    textColor: '#e9e9e9e3',
-    titleTop: 'Bouquet made to',
-    titleMain: 'Impress',
-    titleBottom: 'and Express !',
-    image: 'https://plus.unsplash.com/premium_photo-1671815629144-2ea0698bb3c9?w=2400&h=700&fit=crop&crop=center&auto=format&q=80',
-    imagePosition: 'center 30%',
-  },
-  {
-    bg: '#eef7e8',
-    textColor: '#e80c0c',
-    titleTop: 'Home Filled with',
-    titleMain: 'Flowers',
-    titleBottom: 'Radiates Energy !',
-    image: 'https://plus.unsplash.com/premium_photo-1664391914821-29ee0b3d98ee?q=200&w=1284&h=344&fit=crop&crop=center',
-    imagePosition: 'center center',
-  },
-  {
+
+   {
     bg: '#fff7e7',
-    textColor: '#a65b00',
+    textColor: '#c44d00',   // deep burnt orange — bold on light/white backgrounds
     titleTop: 'Your Occasions And',
     titleMain: 'Our',
     titleBottom: 'Flowers !',
@@ -50,7 +41,7 @@ const slides = [
   },
 ]
 
-const categories = ['Door-Step Delivery', 'Cut-Flowers', 'Pooja Phool', 'Fresh Phool', 'Personlised', 'Bengaluru']
+const categories = ['🛵 Doorstep Delivery','🌸 Pooja Flowers','💐 Flowers by the Stem', '📍 Bengaluru Deliveries']
 
 export default function HeroSection() {
   const [current, setCurrent] = useState(0)
@@ -61,6 +52,8 @@ export default function HeroSection() {
     }, 5000)
     return () => clearInterval(timer)
   }, [])
+
+
 
   const slide = slides[current]
 

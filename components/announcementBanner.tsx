@@ -62,8 +62,8 @@ export default function AnnouncementBanner() {
                 alignItems: 'center',
                 lineHeight: 1.2,
               }}>
-                <span style={{ color: '#ffffff', fontSize: '10px', fontWeight: 700, letterSpacing: '0.5px' }}>FREE</span>
-                <span style={{ color: '#ffffff', fontSize: '10px', fontWeight: 700, letterSpacing: '0.5px' }}>DELIVERY</span>
+                <span style={{ color: '#ffffff', fontSize: '10px', fontWeight: 700, letterSpacing: '0.5px' }}>Farm</span>
+                <span style={{ color: '#ffffff', fontSize: '10px', fontWeight: 700, letterSpacing: '0.5px' }}>Fresh</span>
               </div>
 
               {/* Text */}
@@ -73,8 +73,8 @@ export default function AnnouncementBanner() {
                 fontWeight: 400,
                 marginRight: '60px',
               }}>
-                <strong style={{ fontWeight: 700 }}>FREE DELIVERY!!!</strong>
-                {' '}Enjoy ₹0 shipping with our free delivery time slots
+                <strong style={{ fontWeight: 700 }}>Farm-Fresh</strong>
+                {' '}flowers delivered daily !
               </span>
 
             </div>
