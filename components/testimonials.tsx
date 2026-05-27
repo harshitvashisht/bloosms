@@ -82,7 +82,7 @@ export default function Testimonials() {
 
   return (
     <section className="w-full bg-[#fafafa] py-14 mt-8">
-      br
+      <br />
       <div className="mx-auto max-w-[1284px] px-6">
 
         {/* Heading */}
